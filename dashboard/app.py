@@ -8,7 +8,7 @@ st.title("Zippto Night Owl — Operations & Experiment Dashboard")
 
 @st.cache_data
 def load_data():
-df = pd.read_csv("cleaned_since_launch.csv.gz")
+    df = pd.read_csv("cleaned_since_launch.csv.gz")
     df['created_at_ist'] = pd.to_datetime(df['created_at_ist'])
     df['week_num'] = ((df['created_at_ist'] - pd.Timestamp('2026-09-28')).dt.days // 7) + 1
     df['on_time'] = df['delivered_minutes'] <= df['promised_minutes']
